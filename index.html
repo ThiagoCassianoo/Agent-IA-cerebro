@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Cérebro Artificial: um projeto experimental em construção."
+    />
+    <meta name="theme-color" content="#090d18" />
+    <title>Cérebro Artificial — uma ideia em construção</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #090d18;
+        color: #f3f5fc;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 76% 18%, rgb(64 83 180 / 18%), transparent 34rem),
+          radial-gradient(ellipse at 14% 82%, rgb(30 180 189 / 10%), transparent 30rem),
+          #090d18;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .page {
+        width: min(1120px, calc(100% - 48px));
+        margin: 0 auto;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 88px;
+        border-bottom: 1px solid rgb(255 255 255 / 9%);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 14px;
+        font-weight: 650;
+        letter-spacing: 0.02em;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border: 1px solid rgb(142 159 255 / 45%);
+        border-radius: 11px;
+        background: rgb(111 131 255 / 12%);
+        color: #aebaff;
+      }
+
+      .nav-link {
+        color: #b7bfd3;
+        font-size: 13px;
+        text-decoration: none;
+        transition: color 160ms ease;
+      }
+
+      .nav-link:hover,
+      .nav-link:focus-visible {
+        color: #fff;
+      }
+
+      main {
+        padding: 82px 0 94px;
+      }
+
+      .hero {
+        display: grid;
+        min-height: 440px;
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: center;
+        gap: 48px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 24px;
+        color: #aebaff;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #62ddc5;
+        box-shadow: 0 0 14px rgb(98 221 197 / 70%);
+      }
+
+      h1 {
+        max-width: 620px;
+        margin: 0;
+        font-size: clamp(44px, 6vw, 72px);
+        font-weight: 650;
+        letter-spacing: -0.065em;
+        line-height: 1.02;
+      }
+
+      h1 span {
+        color: #9eafff;
+      }
+
+      .intro {
+        max-width: 510px;
+        margin: 24px 0 0;
+        color: #aab3c8;
+        font-size: 17px;
+        line-height: 1.75;
+      }
+
+      .hero-visual {
+        display: grid;
+        min-height: 330px;
+        place-items: center;
+        overflow: hidden;
+      }
+
+      .network {
+        width: min(100%, 390px);
+        filter: drop-shadow(0 0 25px rgb(102 123 255 / 20%));
+      }
+
+      .section {
+        margin-top: 85px;
+        padding-top: 32px;
+        border-top: 1px solid rgb(255 255 255 / 9%);
+      }
+
+      .section-label {
+        margin: 0 0 14px;
+        color: #8995b2;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: clamp(25px, 3vw, 34px);
+        font-weight: 550;
+        letter-spacing: -0.04em;
+      }
+
+      .section-copy {
+        max-width: 690px;
+        margin: 16px 0 0;
+        color: #aab3c8;
+        font-size: 15px;
+        line-height: 1.8;
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-top: 30px;
+      }
+
+      .step {
+        min-height: 138px;
+        padding: 22px;
+        border: 1px solid rgb(255 255 255 / 9%);
+        border-radius: 14px;
+        background: rgb(255 255 255 / 2%);
+      }
+
+      .step-number {
+        color: #9eafff;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+
+      .step h3 {
+        margin: 16px 0 7px;
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .step p {
+        margin: 0;
+        color: #8995ad;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 24px 0 32px;
+        border-top: 1px solid rgb(255 255 255 / 9%);
+        color: #7f8aa2;
+        font-size: 12px;
+      }
+
+      @media (max-width: 700px) {
+        .page {
+          width: min(100% - 36px, 540px);
+        }
+
+        header {
+          min-height: 72px;
+        }
+
+        main {
+          padding: 64px 0 72px;
+        }
+
+        .hero {
+          min-height: 0;
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+
+        .hero-visual {
+          min-height: 250px;
+        }
+
+        .network {
+          width: min(88%, 330px);
+        }
+
+        .section {
+          margin-top: 58px;
+        }
+
+        .steps {
+          grid-template-columns: 1fr;
+        }
+
+        .step {
+          min-height: 0;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <a class="brand" href="#" aria-label="Cérebro Artificial, início">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>Cérebro Artificial</span>
+        </a>
+        <a class="nav-link" href="#projeto">Sobre o projeto</a>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="title">
+          <div>
+            <p class="eyebrow"><span class="status-dot"></span> Projeto em construção</p>
+            <h1 id="title">Uma ideia para pensar <span>o futuro.</span></h1>
+            <p class="intro">
+              Cérebro Artificial é um projeto experimental dedicado à criação de
+              um cérebro artificial. Este é o ponto de partida: uma ideia em
+              desenvolvimento, aberta a novas perguntas e possibilidades.
+            </p>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <svg class="network" viewBox="0 0 400 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="links" x1="54" y1="49" x2="351" y2="293" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#8295FF" stop-opacity=".16" />
+                  <stop offset=".52" stop-color="#8295FF" stop-opacity=".68" />
+                  <stop offset="1" stop-color="#5EE0CB" stop-opacity=".22" />
+                </linearGradient>
+                <radialGradient id="core" cx="0" cy="0" r="1" gradientTransform="matrix(0 105 -105 0 200 170)" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#798CFF" stop-opacity=".26" />
+                  <stop offset="1" stop-color="#798CFF" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle cx="200" cy="170" r="112" fill="url(#core)" />
+              <g stroke="url(#links)" stroke-width="1.2">
+                <path d="m75 87 78 35 87-61 82 59-42 91-91-24-77 58-37-99Zm78 35 36 61 91 28m-91-28 51-122m-51 122-76 25m76-25 46 90m-46-90 42-82m34 173-76-91 76-31m-6-61-4 92m-211-6 133 6" />
+                <path d="m75 87 7 96m71-61 47 128m40-189 5 152m75-93-80 32m-42-82 110 20" opacity=".55" />
+              </g>
+              <g fill="#AEBBFF">
+                <circle cx="75" cy="87" r="5" /><circle cx="153" cy="122" r="7" />
+                <circle cx="240" cy="61" r="5" /><circle cx="322" cy="120" r="6" />
+                <circle cx="280" cy="211" r="7" /><circle cx="189" cy="187" r="11" />
+                <circle cx="112" cy="245" r="5" /><circle cx="158" cy="277" r="4" />
+                <circle cx="234" cy="277" r="6" /><circle cx="83" cy="183" r="4" />
+                <circle cx="196" cy="128" r="4" /><circle cx="238" cy="169" r="4" />
+              </g>
+              <circle cx="189" cy="187" r="19" stroke="#AEBBFF" stroke-opacity=".38" />
+            </svg>
+          </div>
+        </section>
+
+        <section class="section" id="projeto" aria-labelledby="about-title">
+          <p class="section-label">A proposta</p>
+          <h2 id="about-title">Começar pela curiosidade.</h2>
+          <p class="section-copy">
+            A proposta do projeto é explorar como construir um cérebro
+            artificial. A implementação ainda está por começar; a ideia é
+            desenvolver a solução passo a passo, definindo seus objetivos,
+            fundamentos e funcionalidades ao longo do caminho.
+          </p>
+          <div class="steps" aria-label="Etapas iniciais do projeto">
+            <article class="step">
+              <span class="step-number">01 / DEFINIR</span>
+              <h3>Dar forma à ideia</h3>
+              <p>Esclarecer o propósito e o que o projeto pretende explorar.</p>
+            </article>
+            <article class="step">
+              <span class="step-number">02 / ESTRUTURAR</span>
+              <h3>Construir os fundamentos</h3>
+              <p>Escolher a arquitetura e as tecnologias adequadas.</p>
+            </article>
+            <article class="step">
+              <span class="step-number">03 / DESENVOLVER</span>
+              <h3>Avançar com aprendizado</h3>
+              <p>Implementar, testar e evoluir cada parte da proposta.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>Cérebro Artificial</span>
+        <span>Uma ideia em desenvolvimento.</span>
+      </footer>
+    </div>
+  </body>
+</html>
